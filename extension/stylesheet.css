@@ -1,0 +1,19 @@
+.quick-dictionary { width: 380px; padding: 16px 18px; border-radius: 14px; font-size: 10.5pt; }
+.qd-dark { background-color: #2b2b2e; color: #f2f2f3; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 6px 22px rgba(0,0,0,0.45); }
+.qd-light { background-color: #fcfcfc; color: #1f1f21; border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 6px 22px rgba(0,0,0,0.25); }
+.qd-word { font-size: 18pt; font-weight: 700; }
+.qd-ipa { font-size: 10.5pt; padding-top: 2px; }
+.qd-speak { padding: 8px; border-radius: 99px; }
+.qd-dark .qd-speak { background-color: rgba(255,255,255,0.10); }
+.qd-dark .qd-speak:hover, .qd-dark .qd-speak:focus { background-color: rgba(255,255,255,0.20); }
+.qd-light .qd-speak { background-color: rgba(0,0,0,0.07); }
+.qd-light .qd-speak:hover, .qd-light .qd-speak:focus { background-color: rgba(0,0,0,0.14); }
+.qd-scroll { max-height: 330px; margin-top: 6px; }
+.qd-pos-row { padding-top: 10px; padding-bottom: 4px; spacing: 10px; }
+.qd-pos { font-weight: 700; font-style: italic; }
+.qd-sense { padding: 3px 8px 3px 0; spacing: 8px; }
+.qd-num { min-width: 16px; text-align: right; }
+.qd-example { padding-top: 2px; }
+.qd-none { padding-top: 10px; }
+.qd-dark .qd-ipa, .qd-dark .qd-num, .qd-dark .qd-example, .qd-dark .qd-extra { color: #b4b4ba; }
+.qd-light .qd-ipa, .qd-light .qd-num, .qd-light .qd-example, .qd-light .qd-extra { color: #5c5c63; }

@@ -1,0 +1,7 @@
+{
+  "uuid": "quick-dictionary@local",
+  "name": "Quick Dictionary",
+  "description": "Double-click any word to see its meaning, pronunciation and part of speech. Works offline.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.quick-dictionary"
+}

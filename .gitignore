@@ -1,0 +1,4 @@
+__pycache__/
+*.db
+*.jsonl.gz
+extension/schemas/gschemas.compiled

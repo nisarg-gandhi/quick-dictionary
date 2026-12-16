@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.quick-dictionary" path="/org/gnome/shell/extensions/quick-dictionary/">
+    <key name="double-click" type="b">
+      <default>true</default>
+      <summary>Look words up on double-click</summary>
+    </key>
+    <key name="lookup-shortcut" type="as">
+      <default>['&lt;Super&gt;&lt;Alt&gt;d']</default>
+      <summary>Look up the selected text</summary>
+    </key>
+  </schema>
+</schemalist>
