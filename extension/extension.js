@@ -18,6 +18,8 @@ const KEYS = Clutter.ModifierType.SHIFT_MASK | Clutter.ModifierType.CONTROL_MASK
 const SETTLE_MS = 200;  // lets a triple-click replace the word before we react
 const TICK_MS = 15;  // shorter than the quickest click
 const GAP = 18;
+const BURST_MS = 50;         // announcements this close together come from one click
+const DOUBLE_CLICK_MS = 700;
 const WORD = /^[\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*$/u;
 
 const pointer = () => {
@@ -196,6 +198,9 @@ export default class QuickDictionary extends Extension {
         this._card = new Card();
         this._wait = 0;
         this._cancel = null;
+        this._bursts = [];
+        this._lastAnnounce = 0;
+        this._lastSeen = null;
 
         this._selection = global.display.get_selection();
         this._selection.connectObject('owner-changed',
@@ -244,6 +249,10 @@ export default class QuickDictionary extends Extension {
     _onSelection(type) {
         if (type !== Meta.SelectionType.SELECTION_PRIMARY)
             return;
+        const now = GLib.get_monotonic_time() / 1000;
+        if (now - this._lastAnnounce > BURST_MS)
+            this._bursts = [...this._bursts.filter(t => now - t < DOUBLE_CLICK_MS), now];
+        this._lastAnnounce = now;
         // Apps may announce the same selection again at any time; only a different
         // selection means the user has moved on.
         if (this._card.actor && !(pointer().mods & BUTTONS)) {
@@ -289,6 +298,14 @@ export default class QuickDictionary extends Extension {
         const at = pointer();
         St.Clipboard.get_default().get_text(St.ClipboardType.PRIMARY, (_c, text) => {
             if (cancel.is_cancelled())
+                return;
+            // Some apps, such as Papers, announce the existing selection again after
+            // any single click. The same text only counts if it came from a
+            // double-click, which announces at least twice.
+            const repeat = text === this._lastSeen;
+            this._lastSeen = text;
+            const now = GLib.get_monotonic_time() / 1000;
+            if (auto && repeat && this._bursts.filter(t => now - t < DOUBLE_CLICK_MS + SETTLE_MS).length < 2)
                 return;
             const query = (text ?? '').trim().replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '');
             if (!query || query.length > 60 || (auto && !WORD.test(query)))
